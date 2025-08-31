@@ -1,11 +1,13 @@
-package com.notepad;
+package com.notebook;
+
+import java.io.File;
 
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.FileChooser;
 
-public class NotepadUI {
+public class NotebookUI {
     private TextArea textArea = new TextArea();
 
     public BorderPane createUI() {
@@ -26,5 +28,21 @@ public class NotepadUI {
 
         return root;
     }
-
+        private void openFile() {
+            FileChooser fileChooser = new FileChooser();
+            fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text file", ".txt"));
+            File file = fileChooser.showOpenDialog(null);
+            if (file != null) {
+                String content = FileHandler.readFile(file.getAbsolutePath());
+                textArea.setText(content);
+            }
+        }
+        private void saveFile() {
+            FileChooser fileChooser = new FileChooser();
+            fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text file", ".txt"));
+            File file = fileChooser.showSaveDialog(null);
+            if (file != null) {
+                FileHandler.saveFile(file.getAbsolutePath(), textArea.getText());
+            }
+        }
 }
