@@ -2,7 +2,6 @@ package com.notebook;
 
 import java.io.File;
 
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.FileChooser;
@@ -30,7 +29,7 @@ public class NotebookUI {
     }
         private void openFile() {
             FileChooser fileChooser = new FileChooser();
-            fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text file", ".txt"));
+            fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text Files", "*.txt*"));
             File file = fileChooser.showOpenDialog(null);
             if (file != null) {
                 String content = FileHandler.readFile(file.getAbsolutePath());
@@ -39,9 +38,12 @@ public class NotebookUI {
         }
         private void saveFile() {
             FileChooser fileChooser = new FileChooser();
-            fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text file", ".txt"));
+            fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text files", "*.txt"));
             File file = fileChooser.showSaveDialog(null);
             if (file != null) {
+                if (!file.getName().contains(".")) {
+                    file = new File(file.getAbsolutePath() + ".txt");
+                }
                 FileHandler.saveFile(file.getAbsolutePath(), textArea.getText());
             }
         }
